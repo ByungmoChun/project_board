@@ -41,7 +41,7 @@ for name in DOCS:
     s = F.read_text(encoding='utf-8')
     a = s.find('<tr><td>M1</td>'); tb_end = s.find('</table>', a) + len('</table>')
     rows = []
-    for m in re.finditer(r'<tr><td>(M\d+)</td>(.*?)</tr>', s[s.rfind('<table', 0, a):tb_end], re.S):
+    for m in re.finditer(r'<tr><td>(M\d+(?:-\d+)?)</td>(.*?)</tr>', s[s.rfind('<table', 0, a):tb_end], re.S):
         tds = re.findall(r'<td[^>]*>(.*?)</td>', m[2], re.S)
         done = '✅' in tds[0]
         hold = '보류' in tds[0]

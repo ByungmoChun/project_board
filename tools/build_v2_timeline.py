@@ -33,7 +33,7 @@ grid = ''.join(f'<div class="v2gl" style="left:{i*5*DW}px"></div>' for i in rang
 body = ''
 for k, (rid, name, who, st_d, en_d, st) in enumerate(rows):
     if k in (0, V2N):
-        g = 'V2 기능 · 지원' if k == 0 else 'V3 1차 — MS.18 (11/9 착수 → 12/4 릴리즈)'
+        g = 'V2 기능 · 지원' if k == 0 else 'V3 1차 — MS.18 (11/9 착수 → 12/11 릴리즈)'
         body += f'<div class="v2row v2grp"><div class="v2lab">{g}</div><div class="v2tr" style="width:{track}px">{grid}</div></div>'
     if not en_d and st_d:
         c = 'now' if '진행' in st else 'next'
@@ -58,7 +58,7 @@ for k, (rid, name, who, st_d, en_d, st) in enumerate(rows):
 tx_ = x(TODAY) if W1 <= TODAY <= W1+dt.timedelta(weeks=WEEKS) else None
 today = f'<div class="v2today" style="left:calc(var(--v2lab) + {tx_+DW/2}px)"><span>오늘 {TODAY.month}/{TODAY.day}</span></div>' if tx_ is not None else ''
 V2END = dt.date(2026, 11, 6)
-V3REL = dt.date(2026, 12, 4)
+V3REL = dt.date(2026, 12, 11)
 v2end = (f'<div class="v2end" style="left:calc(var(--v2lab) + {x(V2END)+DW}px)"><span>V2 마감 {V2END.month}/{V2END.day}</span></div>'
          f'<div class="v2end v3" style="left:calc(var(--v2lab) + {x(V3REL)+DW}px)"><span>V3 1차 릴리즈 {V3REL.month}/{V3REL.day}</span></div>')
 SEC = f'''<!-- V2TL:START — tools/build_v2_timeline.py가 2.1 표에서 생성. 직접 수정 금지 -->
